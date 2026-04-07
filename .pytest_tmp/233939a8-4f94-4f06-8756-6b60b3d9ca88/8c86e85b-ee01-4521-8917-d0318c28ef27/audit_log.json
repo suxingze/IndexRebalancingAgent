@@ -1,0 +1,30 @@
+{
+  "task_id": "8c86e85b-ee01-4521-8917-d0318c28ef27",
+  "created_at": "2026-04-06T11:47:53.240025Z",
+  "request": {
+    "task_id": "8c86e85b-ee01-4521-8917-d0318c28ef27",
+    "portfolio_id": "UNKNOWN",
+    "as_of_date": "2026-04-06",
+    "instruction": "对齐沪深300权重，并限制单票敞口不超过 8%",
+    "index_id": "CSI300",
+    "output_format": "json_csv",
+    "constraints": {
+      "max_single_name_exposure": "0.08",
+      "max_order_value": null,
+      "min_lot_size": 100,
+      "allow_suspended": false
+    }
+  },
+  "parse_metadata": {
+    "parser": "regex_rule_parser",
+    "mode": "rule",
+    "index_id": "CSI300"
+  },
+  "tool_calls": [],
+  "final_status": "failed",
+  "artifact_paths": {},
+  "warnings": [],
+  "errors": [
+    "No mock positions configured for portfolio UNKNOWN."
+  ]
+}

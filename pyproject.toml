@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "index-rebalance-agent"
+version = "0.1.0"
+description = "Mock index rebalance agent with MCP-style tools and audit logging."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.0",
+  "mcp",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+run-agent = "app.main:main"
+run-mcp-server = "app.mcp_tools.server:main"
+run-quote-mcp-server = "app.quote_mcp.server:main"
+run-position-mcp-server = "app.position_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

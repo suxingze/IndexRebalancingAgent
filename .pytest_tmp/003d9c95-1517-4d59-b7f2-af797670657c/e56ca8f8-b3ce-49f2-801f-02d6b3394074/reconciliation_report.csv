@@ -1,0 +1,4 @@
+symbol,current_quantity,current_weight,target_weight,target_value,current_value,target_quantity,quantity_delta,trade_value_delta
+300750.SZ,700,0.035,0.06,117300.00,175000,400,-300,-57700.00
+002475.SZ,0,0,0.05,97750.00,0,3200,3200,97750.00
+300122.SZ,0,0,0.03,58650.00,0,700,700,58650.00

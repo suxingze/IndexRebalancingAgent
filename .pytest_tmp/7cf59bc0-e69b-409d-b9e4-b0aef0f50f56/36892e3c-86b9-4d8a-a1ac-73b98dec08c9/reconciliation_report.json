@@ -1,0 +1,126 @@
+{
+  "portfolio_id": "PORT001",
+  "index_id": "CSI300",
+  "as_of_date": "2026-04-06",
+  "nav": "1955000.00",
+  "target_positions": [
+    {
+      "symbol": "600519.SH",
+      "current_quantity": 500,
+      "current_weight": "0.434783",
+      "target_weight": "0.08",
+      "target_value": "156400.00",
+      "current_value": "850000.00",
+      "target_quantity": 0,
+      "quantity_delta": -500,
+      "trade_value_delta": "-693600.00"
+    },
+    {
+      "symbol": "000858.SZ",
+      "current_quantity": 3000,
+      "current_weight": "0.214834",
+      "target_weight": "0.05",
+      "target_value": "97750.00",
+      "current_value": "420000.00",
+      "target_quantity": 600,
+      "quantity_delta": -2400,
+      "trade_value_delta": "-322250.00"
+    },
+    {
+      "symbol": "601318.SH",
+      "current_quantity": 4000,
+      "current_weight": "0.122762",
+      "target_weight": "0.06",
+      "target_value": "117300.00",
+      "current_value": "240000.00",
+      "target_quantity": 1900,
+      "quantity_delta": -2100,
+      "trade_value_delta": "-122700.00"
+    },
+    {
+      "symbol": "600036.SH",
+      "current_quantity": 6000,
+      "current_weight": "0.138107",
+      "target_weight": "0.07",
+      "target_value": "136850.00",
+      "current_value": "270000.00",
+      "target_quantity": 3000,
+      "quantity_delta": -3000,
+      "trade_value_delta": "-133150.00"
+    },
+    {
+      "symbol": "300750.SZ",
+      "current_quantity": 700,
+      "current_weight": "0.089514",
+      "target_weight": "0.04",
+      "target_value": "78200.00",
+      "current_value": "175000.00",
+      "target_quantity": 300,
+      "quantity_delta": -400,
+      "trade_value_delta": "-96800.00"
+    },
+    {
+      "symbol": "000333.SZ",
+      "current_quantity": 0,
+      "current_weight": "0",
+      "target_weight": "0.05",
+      "target_value": "97750.00",
+      "current_value": "0",
+      "target_quantity": 1700,
+      "quantity_delta": 1700,
+      "trade_value_delta": "97750.00"
+    }
+  ],
+  "accepted_orders": [
+    {
+      "symbol": "600519.SH",
+      "side": "SELL",
+      "quantity": 500,
+      "price": "1700",
+      "estimated_value": "850000.00",
+      "reason": "rebalance_to_target_weight"
+    },
+    {
+      "symbol": "000858.SZ",
+      "side": "SELL",
+      "quantity": 2400,
+      "price": "140",
+      "estimated_value": "336000.00",
+      "reason": "rebalance_to_target_weight"
+    },
+    {
+      "symbol": "601318.SH",
+      "side": "SELL",
+      "quantity": 2100,
+      "price": "60",
+      "estimated_value": "126000.00",
+      "reason": "rebalance_to_target_weight"
+    },
+    {
+      "symbol": "600036.SH",
+      "side": "SELL",
+      "quantity": 3000,
+      "price": "45",
+      "estimated_value": "135000.00",
+      "reason": "rebalance_to_target_weight"
+    },
+    {
+      "symbol": "300750.SZ",
+      "side": "SELL",
+      "quantity": 400,
+      "price": "250",
+      "estimated_value": "100000.00",
+      "reason": "rebalance_to_target_weight"
+    },
+    {
+      "symbol": "000333.SZ",
+      "side": "BUY",
+      "quantity": 1700,
+      "price": "55",
+      "estimated_value": "93500.00",
+      "reason": "rebalance_to_target_weight"
+    }
+  ],
+  "blocked_orders": [],
+  "warnings": []
+}

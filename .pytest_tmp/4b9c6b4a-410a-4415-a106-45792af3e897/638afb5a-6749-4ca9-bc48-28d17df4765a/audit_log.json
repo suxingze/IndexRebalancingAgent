@@ -1,0 +1,82 @@
+{
+  "task_id": "638afb5a-6749-4ca9-bc48-28d17df4765a",
+  "created_at": "2026-04-06T11:41:01.889601Z",
+  "request": {
+    "task_id": "638afb5a-6749-4ca9-bc48-28d17df4765a",
+    "portfolio_id": "PORT001",
+    "as_of_date": "2026-04-06",
+    "instruction": "对齐沪深300权重，并限制单票敞口不超过 8%",
+    "index_id": "CSI300",
+    "output_format": "json_csv",
+    "constraints": {
+      "max_single_name_exposure": "0.08",
+      "max_order_value": null,
+      "min_lot_size": 100,
+      "allow_suspended": false
+    }
+  },
+  "parse_metadata": {
+    "parser": "regex_rule_parser",
+    "mode": "rule",
+    "index_id": "CSI300"
+  },
+  "tool_calls": [
+    {
+      "tool": "get_portfolio_positions",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "get_index_weights",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "get_market_quotes",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "calculate_target_positions",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "generate_proposed_orders",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "validate_trade_constraints",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "build_reconciliation_summary",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "tool": "generate_order_tickets",
+      "status": "success",
+      "warnings": [],
+      "errors": []
+    }
+  ],
+  "final_status": "success",
+  "artifact_paths": {
+    "reconciliation_report_json": "E:\\Study\\.pytest_tmp\\4b9c6b4a-410a-4415-a106-45792af3e897\\638afb5a-6749-4ca9-bc48-28d17df4765a\\reconciliation_report.json",
+    "reconciliation_report_csv": "E:\\Study\\.pytest_tmp\\4b9c6b4a-410a-4415-a106-45792af3e897\\638afb5a-6749-4ca9-bc48-28d17df4765a\\reconciliation_report.csv",
+    "order_tickets_json": "E:\\Study\\.pytest_tmp\\4b9c6b4a-410a-4415-a106-45792af3e897\\638afb5a-6749-4ca9-bc48-28d17df4765a\\order_tickets.json",
+    "order_tickets_csv": "E:\\Study\\.pytest_tmp\\4b9c6b4a-410a-4415-a106-45792af3e897\\638afb5a-6749-4ca9-bc48-28d17df4765a\\order_tickets.csv"
+  },
+  "warnings": [],
+  "errors": []
+}
