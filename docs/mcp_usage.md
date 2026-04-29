@@ -2,9 +2,9 @@
 
 ## What Exists
 
-The tool layer is exposed as a real MCP server in [app/mcp_tools/server.py](/e:/Study/app/mcp_tools/server.py).
-There is also a standalone quote MCP server in [app/quote_mcp/server.py](/e:/Study/app/quote_mcp/server.py).
-There is also a standalone position MCP server in [app/position_mcp/server.py](/e:/Study/app/position_mcp/server.py).
+The tool layer is exposed as a real MCP server in [app/mcp_tools/server.py](../app/mcp_tools/server.py).
+There is also a standalone quote MCP server in [app/quote_mcp/server.py](../app/quote_mcp/server.py).
+There is also a standalone position MCP server in [app/position_mcp/server.py](../app/position_mcp/server.py).
 
 Start it with:
 
@@ -49,7 +49,7 @@ The standalone position MCP server supports two position sources:
 
 Default example file:
 
-- [portfolio_positions.csv](/e:/Study/data/portfolio_positions.csv)
+- [portfolio_positions.csv](../data/portfolio_positions.csv)
 
 The standalone quote MCP server supports two quote sources via environment variables:
 
@@ -67,7 +67,7 @@ For A-share symbols, the server maps `.SH -> .SS` for Yahoo Finance and uses a d
 
 ## Diagnostic Client
 
-A standalone MCP client example is available at [scripts/test_mcp_client.py](/e:/Study/scripts/test_mcp_client.py).
+A standalone MCP client example is available at [scripts/test_mcp_client.py](../scripts/test_mcp_client.py).
 
 List tools:
 

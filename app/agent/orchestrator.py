@@ -54,7 +54,7 @@ class AgentOrchestrator:
             target_positions = [TargetPosition.model_validate(item) for item in calc_response.data["target_positions"]]
 
             proposed_response = self.tools.propose_orders(target_positions, quotes)
-            self._record_tool_call(audit_record, "generate_proposed_orders", proposed_response)
+            self._record_tool_call(audit_record, "propose_orders", proposed_response)
             proposed_orders = [ProposedOrder.model_validate(item) for item in proposed_response.data]
 
             validation_response = self.tools.validate_trade_constraints(proposed_orders, quotes, request.constraints)

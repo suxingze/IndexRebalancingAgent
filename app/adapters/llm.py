@@ -27,9 +27,13 @@ class RegexIntentParser(BaseIntentParser):
 
     INDEX_ALIASES = {
         "沪深300": "CSI300",
+        "沪深 300": "CSI300",
         "中证500": "CSI500",
+        "中证 500": "CSI500",
         "CSI300": "CSI300",
+        "CSI 300": "CSI300",
         "CSI500": "CSI500",
+        "CSI 500": "CSI500",
     }
 
     def parse(self, instruction: str, portfolio_id: str, as_of_date: str) -> TaskRequest:
@@ -59,7 +63,7 @@ class RegexIntentParser(BaseIntentParser):
         lot_size = 100
         max_order_value = None
 
-        exposure_match = re.search(r"单票敞口(?:不超过|<=?)\s*(\d+(?:\.\d+)?)\s*%", instruction)
+        exposure_match = re.search(r"单票敞口(?:不超过|<=?)\s*(\d+(?:\.\d+)?)\s*[%％]", instruction)
         if exposure_match:
             exposure = Decimal(exposure_match.group(1)) / Decimal("100")
 

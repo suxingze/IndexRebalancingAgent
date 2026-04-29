@@ -24,6 +24,8 @@ from app.adapters.mock_data import MockMarketDataProvider
 from app.agent.orchestrator import AgentOrchestrator
 from app.audit.logger import AuditLogger
 from app.config import load_env_file
+from app.main import build_tool_registry
+from app.mcp_tools.client import MCPStdioToolRegistry
 from app.mcp_tools.tools import MCPToolRegistry
 from app.schemas.models import TaskStatus
 
@@ -45,6 +47,16 @@ def test_instruction_parsing_extracts_index_and_constraints() -> None:
     assert request.index_id == "CSI300"
     assert request.constraints.max_single_name_exposure == Decimal("0.08")
     assert request.constraints.min_lot_size == 200
+
+
+def test_instruction_parsing_supports_spaced_index_and_full_width_percent() -> None:
+    request = RegexIntentParser().parse(
+        "对齐沪深 300 权重，并限制单票敞口不超过 7％",
+        "PORT001",
+        "2026-04-06",
+    )
+    assert request.index_id == "CSI300"
+    assert request.constraints.max_single_name_exposure == Decimal("0.07")
 
 
 def test_llm_parser_reads_structured_json_response() -> None:
@@ -125,6 +137,25 @@ def test_build_market_data_provider_defaults_to_mock(monkeypatch) -> None:
     assert isinstance(provider.quote_provider, MockMarketDataProvider)
 
 
+def test_build_tool_registry_defaults_to_local(monkeypatch) -> None:
+    monkeypatch.delenv("AGENT_TOOL_TRANSPORT", raising=False)
+    monkeypatch.delenv("AGENT_QUOTE_SOURCE", raising=False)
+    monkeypatch.delenv("AGENT_POSITION_SOURCE", raising=False)
+    registry = build_tool_registry()
+    assert isinstance(registry, MCPToolRegistry)
+
+
+def test_build_tool_registry_supports_mcp_transport(monkeypatch) -> None:
+    monkeypatch.setenv("AGENT_TOOL_TRANSPORT", "mcp")
+    monkeypatch.setenv("AGENT_MCP_COMMAND", "python")
+    monkeypatch.setenv("AGENT_MCP_ARGS", '["-m", "app.mcp_tools.server"]')
+    monkeypatch.setenv("AGENT_MCP_CWD", "")
+    registry = build_tool_registry()
+    assert isinstance(registry, MCPStdioToolRegistry)
+    assert registry.command == "python"
+    assert registry.args == ["-m", "app.mcp_tools.server"]
+
+
 def test_hybrid_market_data_provider_uses_external_quote_provider() -> None:
     class FakeQuoteProvider:
         def get_quotes(self, symbols: list[str], as_of_time: str):
@@ -164,6 +195,8 @@ def test_full_workflow_generates_reports_and_tickets(tmp_path: Path) -> None:
     assert any(ticket.symbol == "000333.SZ" and ticket.side.value == "BUY" for ticket in result.tickets)
     audit = json.loads(Path(result.audit_log_path).read_text(encoding="utf-8"))
     assert audit["parse_metadata"]["parser"] == "regex_rule_parser"
+    assert any(tool_call["tool"] == "propose_orders" for tool_call in audit["tool_calls"])
+    assert not any(tool_call["tool"] == "generate_proposed_orders" for tool_call in audit["tool_calls"])
 
 
 def test_non_tradable_security_is_blocked_and_logged(tmp_path: Path) -> None:

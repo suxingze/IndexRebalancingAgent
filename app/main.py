@@ -5,12 +5,14 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 from app.adapters.llm import build_intent_parser
 from app.adapters.market_data import build_market_data_provider
 from app.agent.orchestrator import AgentOrchestrator
 from app.audit.logger import AuditLogger
 from app.config import load_env_file
+from app.mcp_tools.client import MCPStdioToolRegistry
 from app.mcp_tools.tools import MCPToolRegistry
 
 
@@ -35,6 +37,30 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _load_json_string_list(env_name: str, default: list[str]) -> list[str]:
+    raw_value = os.getenv(env_name)
+    if not raw_value:
+        return default
+    value: Any = json.loads(raw_value)
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise ValueError(f"{env_name} must be a JSON array of strings.")
+    return value
+
+
+def build_tool_registry():
+    tool_transport = os.getenv("AGENT_TOOL_TRANSPORT", "local").lower()
+    if tool_transport == "local":
+        provider = build_market_data_provider()
+        return MCPToolRegistry(provider)
+    if tool_transport == "mcp":
+        return MCPStdioToolRegistry(
+            command=os.getenv("AGENT_MCP_COMMAND") or sys.executable,
+            args=_load_json_string_list("AGENT_MCP_ARGS", ["-m", "app.mcp_tools.server"]),
+            cwd=os.getenv("AGENT_MCP_CWD") or Path.cwd(),
+        )
+    raise ValueError("AGENT_TOOL_TRANSPORT must be one of: local, mcp.")
+
+
 def main() -> None:
     load_env_file()
     if hasattr(sys.stdout, "reconfigure"):
@@ -46,14 +72,7 @@ def main() -> None:
         raise ValueError("Missing date. Pass --date or set AGENT_DEFAULT_DATE in .env.")
     audit_logger = AuditLogger(Path(args.output_dir))
     parser = build_intent_parser()
-    tool_transport = os.getenv("AGENT_TOOL_TRANSPORT", "local").lower()
-    if tool_transport != "local":
-        raise ValueError(
-            "The CLI runtime currently supports AGENT_TOOL_TRANSPORT=local only. "
-            "Use `run-mcp-server` to expose the tool layer as a real MCP server for external clients."
-        )
-    provider = build_market_data_provider()
-    tools = MCPToolRegistry(provider)
+    tools = build_tool_registry()
 
     with tools:
         orchestrator = AgentOrchestrator(

@@ -45,6 +45,14 @@ AGENT_POSITION_SOURCE=mock | external_mcp
 AGENT_QUOTE_SOURCE=mock | external_mcp
 ```
 
+The CLI tool layer can run locally or call the main MCP server over stdio:
+
+```env
+AGENT_TOOL_TRANSPORT=local | mcp
+AGENT_MCP_COMMAND=python
+AGENT_MCP_ARGS=["-m", "app.mcp_tools.server"]
+```
+
 Current `.env` can point to the standalone services:
 
 ```env
